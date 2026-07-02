@@ -1,0 +1,211 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyShop - Thế Giới Của Bé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">👶 BabyShop</div>
+        <div class="cart-icon" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <section class="banner">
+        <h2>Quần Áo & Đồ Chơi Cho Bé Yêu</h2>
+        <p>Chất lượng an toàn - Thiết kế ngộ nghĩnh</p>
+    </section>
+
+    <main class="products-container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1519705380873-bb7b1dce04a3?w=500" alt="Đồ bộ cotton">
+            <h3>Đồ Bộ Cotton Co Giãn</h3>
+            <p class="price">150.000 đ</p>
+            <button onclick="addToCart('Đồ Bộ Cotton Co Giãn', 150000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1515488042361-404e9250afef?w=500" alt="Gấu bông voi">
+            <h3>Voi Bông Cho Bé Ngủ Ngon</h3>
+            <p class="price">120.000 đ</p>
+            <button onclick="addToCart('Voi Bông Cho Bé Ngủ Ngon', 120000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=500" alt="Lego xếp hình">
+            <h3>Bộ Xếp Hình Trí Tuệ</h3>
+            <p class="price">250.000 đ</p>
+            <button onclick="addToCart('Bộ Xếp Hình Trí Tuệ', 250000)">Thêm vào giỏ</button>
+        </div>
+    </main>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Giỏ Hàng Của Bạn</h2>
+            <ul id="cart-items">
+                </ul>
+            <p><strong>Tổng tiền: <span id="cart-total">0</span> đ</strong></p>
+
+            <hr>
+
+            <h3>Thông Tin Đặt Hàng</h3>
+            <form action="https://formspree.io/f/YOUR_FORM_KEY" method="POST" id="orderForm">
+                <input type="text" name="NguoiNhan" placeholder="Họ và tên của bạn" required>
+                <input type="tel" name="SoDienThoai" placeholder="Số điện thoại" required>
+                <input type="text" name="DiaChi" placeholder="Địa chỉ giao hàng" required>
+                
+                <input type="hidden" name="ChiTietDonHang" id="hiddenCartData">
+                <input type="hidden" name="TongTien" id="hiddenTotalData">
+
+                <button type="submit" class="btn-submit">Xác Nhận Đặt Hàng</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyShop - Thế Giới Của Bé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">👶 BabyShop</div>
+        <div class="cart-icon" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <section class="banner">
+        <h2>Quần Áo & Đồ Chơi Cho Bé Yêu</h2>
+        <p>Chất lượng an toàn - Thiết kế ngộ nghĩnh</p>
+    </section>
+
+    <main class="products-container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1519705380873-bb7b1dce04a3?w=500" alt="Đồ bộ cotton">
+            <h3>Đồ Bộ Cotton Co Giãn</h3>
+            <p class="price">150.000 đ</p>
+            <button onclick="addToCart('Đồ Bộ Cotton Co Giãn', 150000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1515488042361-404e9250afef?w=500" alt="Gấu bông voi">
+            <h3>Voi Bông Cho Bé Ngủ Ngon</h3>
+            <p class="price">120.000 đ</p>
+            <button onclick="addToCart('Voi Bông Cho Bé Ngủ Ngon', 120000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=500" alt="Lego xếp hình">
+            <h3>Bộ Xếp Hình Trí Tuệ</h3>
+            <p class="price">250.000 đ</p>
+            <button onclick="addToCart('Bộ Xếp Hình Trí Tuệ', 250000)">Thêm vào giỏ</button>
+        </div>
+    </main>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Giỏ Hàng Của Bạn</h2>
+            <ul id="cart-items">
+                </ul>
+            <p><strong>Tổng tiền: <span id="cart-total">0</span> đ</strong></p>
+
+            <hr>
+
+            <h3>Thông Tin Đặt Hàng</h3>
+            <form action="https://formspree.io/f/YOUR_FORM_KEY" method="POST" id="orderForm">
+                <input type="text" name="NguoiNhan" placeholder="Họ và tên của bạn" required>
+                <input type="tel" name="SoDienThoai" placeholder="Số điện thoại" required>
+                <input type="text" name="DiaChi" placeholder="Địa chỉ giao hàng" required>
+                
+                <input type="hidden" name="ChiTietDonHang" id="hiddenCartData">
+                <input type="hidden" name="TongTien" id="hiddenTotalData">
+
+                <button type="submit" class="btn-submit">Xác Nhận Đặt Hàng</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BabyShop - Thế Giới Của Bé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">👶 BabyShop</div>
+        <div class="cart-icon" onclick="toggleCart()">🛒 Giỏ hàng (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <section class="banner">
+        <h2>Quần Áo & Đồ Chơi Cho Bé Yêu</h2>
+        <p>Chất lượng an toàn - Thiết kế ngộ nghĩnh</p>
+    </section>
+
+    <main class="products-container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1519705380873-bb7b1dce04a3?w=500" alt="Đồ bộ cotton">
+            <h3>Đồ Bộ Cotton Co Giãn</h3>
+            <p class="price">150.000 đ</p>
+            <button onclick="addToCart('Đồ Bộ Cotton Co Giãn', 150000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1515488042361-404e9250afef?w=500" alt="Gấu bông voi">
+            <h3>Voi Bông Cho Bé Ngủ Ngon</h3>
+            <p class="price">120.000 đ</p>
+            <button onclick="addToCart('Voi Bông Cho Bé Ngủ Ngon', 120000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=500" alt="Lego xếp hình">
+            <h3>Bộ Xếp Hình Trí Tuệ</h3>
+            <p class="price">250.000 đ</p>
+            <button onclick="addToCart('Bộ Xếp Hình Trí Tuệ', 250000)">Thêm vào giỏ</button>
+        </div>
+    </main>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Giỏ Hàng Của Bạn</h2>
+            <ul id="cart-items">
+                </ul>
+            <p><strong>Tổng tiền: <span id="cart-total">0</span> đ</strong></p>
+
+            <hr>
+
+            <h3>Thông Tin Đặt Hàng</h3>
+            <form action="https://formspree.io/f/YOUR_FORM_KEY" method="POST" id="orderForm">
+                <input type="text" name="NguoiNhan" placeholder="Họ và tên của bạn" required>
+                <input type="tel" name="SoDienThoai" placeholder="Số điện thoại" required>
+                <input type="text" name="DiaChi" placeholder="Địa chỉ giao hàng" required>
+                
+                <input type="hidden" name="ChiTietDonHang" id="hiddenCartData">
+                <input type="hidden" name="TongTien" id="hiddenTotalData">
+
+                <button type="submit" class="btn-submit">Xác Nhận Đặt Hàng</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
